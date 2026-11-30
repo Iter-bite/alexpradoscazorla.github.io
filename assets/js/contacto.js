@@ -1,31 +1,39 @@
-// Prototipo sin backend: no enviamos ni almacenamos información del formulario.
-const form = document.querySelector('#contact-form');
-const output = document.querySelector('#form-output');
-const params = new URLSearchParams(location.search);
-const product = params.get('producto');
-const service = params.get('servicio');
+const form = document.querySelector('[data-quote]');
+const service = form.elements.namedItem('servicio');
+const town = form.elements.namedItem('municipio');
+const detail = form.elements.namedItem('detalle');
+const result = document.querySelector('[data-quote-result]');
+const edit = result.querySelector('[data-quote-edit]');
+const requested = new URLSearchParams(location.search).get('servicio');
 
-if (product) {
-  form.elements.tipo.value = 'Presupuesto de hardware';
-  form.elements.mensaje.value = `Me gustaría recibir información y un presupuesto sobre: ${product}.\n`;
-} else if (service) {
-  const category = {
-    Redes: 'Instalación de redes',
-    Instalacion: 'Instalación de redes',
-    Servidores: 'Servidores y almacenamiento',
-  }[service] ?? 'Otra consulta';
-  form.elements.tipo.value = category;
-  form.elements.mensaje.value = `Me gustaría recibir información sobre el servicio de ${service}.\n`;
+if (requested && Array.from(service.options).some(option => option.value === requested)) {
+  service.value = requested;
+}
+
+for (const field of [town, detail]) {
+  field.addEventListener('input', () => field.setCustomValidity(''));
 }
 
 form.addEventListener('submit', (event) => {
   event.preventDefault();
-  // El navegador ya ha comprobado required, minlength, type=email y demás restricciones.
-  output.hidden = false;
-  output.textContent = 'Campos validados correctamente. Esta es una demostración: no se ha enviado ni guardado ninguna solicitud.';
-  output.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  const place = town.value.trim();
+  const work = detail.value.trim();
+  town.setCustomValidity(place ? '' : 'Indica el municipio del trabajo.');
+  detail.setCustomValidity(work.length >= 10 ? '' : 'Describe brevemente qué necesitas resolver.');
+  if (!form.reportValidity()) return;
+
+  result.querySelector('[data-summary-service]').textContent = service.selectedOptions[0].textContent;
+  result.querySelector('[data-summary-town]').textContent = place;
+  result.querySelector('[data-summary-detail]').textContent = work;
+  form.hidden = true;
+  result.hidden = false;
+  result.focus();
 });
 
-form.addEventListener('input', () => {
-  output.hidden = true;
+edit.addEventListener('click', () => {
+  result.hidden = true;
+  form.hidden = false;
+  service.focus();
 });
+
+form.hidden = false;
