@@ -205,8 +205,8 @@ La web de **NetInfra Solutions** traslada el estilo de la presentación al sitio
 
 | Recorrido | Qué se puede probar |
 | --- | --- |
-| **Hardware** | Buscar o filtrar equipos, modificar cantidades en el carrito y simular una compra. El carrito conserva los artículos en el navegador. |
-| **Servicios** | Elegir instalación, Wi-Fi, mantenimiento o configuración y revisar el resumen de una solicitud. El formulario usa datos ficticios y no envía ni guarda información. |
+| **Hardware** | Buscar, ordenar por precio y consultar las fichas de los equipos. El carrito conserva las cantidades en el navegador y permite simular una compra. |
+| **Servicios** | Elegir instalación, Wi-Fi, mantenimiento o configuración. El formulario orienta sobre qué datos aportar y muestra una solicitud que se puede revisar y editar. No envía ni guarda información. |
 
 Los productos, precios y casos son ilustrativos. Un cobro real, la disponibilidad de stock, las solicitudes de presupuesto, el ERP y el CRM requieren servicios adicionales. El acceso documental por QR, los sensores y los informes asistidos por IA forman parte del plan de digitalización.
 

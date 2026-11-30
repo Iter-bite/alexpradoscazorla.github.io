@@ -8,24 +8,15 @@
   <title>Pedir presupuesto | NetInfra Solutions</title>
   <link rel="icon" href="assets/img/netinfra-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/styles.css">
-  <script type="module" src="assets/js/contacto.js">
-</script>
+  <script type="module" src="assets/js/contacto.js"></script>
 </head>
 <body class="page-contacto">
 <a class="skip" href="#contenido">Saltar al contenido</a>
 <header class="site-header">
 <div class="wrap header-inner">
 <a class="brand" href="index.html" aria-label="NetInfra Solutions, inicio">
-<span class="brand-mark" aria-hidden="true">
-<i>
-</i>
-<i>
-</i>
-<i>
-</i>
-</span>
-<span>NetInfra<span class="brand-dot">.</span>
-</span>
+<span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+<span>NetInfra<span class="brand-dot">.</span></span>
 </a>
 <nav class="nav-wide" aria-label="Navegación principal">
 <a href="index.html">Inicio</a>
@@ -35,8 +26,7 @@
 <a href="nosotros.html">Nosotros</a>
 </nav>
 <div class="header-actions">
-<a class="button button-small header-quote" href="contacto.html">Pedir presupuesto <span aria-hidden="true">↗</span>
-</a>
+<a class="button button-small header-quote" href="contacto.html">Pedir presupuesto <span aria-hidden="true">→</span></a>
 <button class="menu-button" type="button" popovertarget="mobile-navigation" aria-label="Abrir navegación">
 <span aria-hidden="true">☰</span>
 </button>
@@ -48,27 +38,25 @@
 <a href="servicios.html">Servicios</a>
 <a href="proyectos.html">Proyectos</a>
 <a href="nosotros.html">Nosotros</a>
-<a href="contacto.html" aria-current="page">Pedir presupuesto <span aria-hidden="true">↗</span>
-</a>
+<a href="contacto.html" aria-current="page">Pedir presupuesto <span aria-hidden="true">→</span></a>
 </nav>
 </header>
 <main id="contenido">
 <section class="page-intro wrap">
 <p class="eyebrow">Servicios a medida</p>
-<h1>Prepara tu<br>
-<em>presupuesto.</em>
+<h1>Solicitud de<br>
+<em>presupuesto</em>
 </h1>
-<p class="lead">Describe el trabajo para ver cómo quedaría una solicitud. En esta demostración puedes revisar el resumen en pantalla.</p>
+<p class="lead">Dinos dónde haría falta el trabajo y qué quieres resolver. Podrás revisar los datos antes de terminar.</p>
 </section>
 <section class="section-paper contact-section">
 <div class="wrap contact-grid">
 <aside>
 <p class="eyebrow">Datos del trabajo</p>
-<h2>Con qué empezamos</h2>
-<p>El tipo de servicio, el municipio y lo que quieres resolver bastan para una primera valoración.</p>
+<h2>Antes de rellenar</h2>
+<p>Si es una instalación, nos ayuda saber cuántas salas o puestos quieres conectar. Para una avería, indica qué equipo falla y desde cuándo.</p>
 <p class="demo-note">
-<span class="signal">
-</span> Formulario de demostración. Usa datos ficticios.</p>
+<span class="signal" aria-hidden="true"></span> Formulario de demostración. Usa datos ficticios: la solicitud se queda en esta página.</p>
 </aside>
 <div>
 <form class="quote-form" data-quote hidden>
@@ -89,11 +77,11 @@
 </div>
 <div class="field">
 <label for="detalle">¿Qué necesitas resolver?</label>
-<textarea id="detalle" name="detalle" placeholder="Ej. Mejorar la cobertura Wi‑Fi en una oficina de dos plantas." rows="5" minlength="10" maxlength="600" required>
-</textarea>
+<textarea id="detalle" name="detalle" aria-describedby="detalle-ejemplo detalle-limite" placeholder="Describe el trabajo" rows="5" minlength="10" maxlength="600" required></textarea>
+<p class="field-hint" id="detalle-ejemplo" data-quote-example>Ejemplo: ampliar la cobertura Wi‑Fi a dos salas de una oficina.</p>
+<p class="field-hint" id="detalle-limite">Máximo 600 caracteres.</p>
 </div>
-<button class="button button-dark" type="submit">Revisar solicitud <span aria-hidden="true">↗</span>
-</button>
+<button class="button button-dark" type="submit">Revisar solicitud <span aria-hidden="true">→</span></button>
 </form>
 <noscript>
 <p>Activa JavaScript para probar el formulario de presupuesto.</p>
@@ -103,16 +91,13 @@
 <h3 id="quote-result-title">Resumen de tu solicitud</h3>
 <dl>
 <dt>Servicio</dt>
-<dd data-summary-service>
-</dd>
+<dd data-summary-service></dd>
 <dt>Municipio</dt>
-<dd data-summary-town>
-</dd>
+<dd data-summary-town></dd>
 <dt>Trabajo</dt>
-<dd data-summary-detail>
-</dd>
+<dd data-summary-detail></dd>
 </dl>
-<p class="fine">La solicitud se ha preparado en pantalla. No se ha enviado ni guardado.</p>
+<p class="fine">Vista previa de la solicitud. Los datos no se han enviado.</p>
 <button class="button button-outline-dark" data-quote-edit type="button">Editar datos</button>
 </section>
 </div>
@@ -123,16 +108,8 @@
 <div class="wrap footer-inner">
 <div>
 <a class="brand" href="index.html" aria-label="NetInfra Solutions, inicio">
-<span class="brand-mark" aria-hidden="true">
-<i>
-</i>
-<i>
-</i>
-<i>
-</i>
-</span>
-<span>NetInfra<span class="brand-dot">.</span>
-</span>
+<span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+<span>NetInfra<span class="brand-dot">.</span></span>
 </a>
 <p>Infraestructura de redes en Granada.</p>
 </div>

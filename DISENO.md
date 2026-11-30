@@ -4,8 +4,8 @@ La web lleva a la navegación y a las páginas de la empresa el estilo de la exp
 
 ## Recorridos
 
-- **Hardware:** catálogo con categorías y búsqueda, carrito persistente en el navegador y resumen de compra simulada. Los precios son orientativos y no se procesan pagos.
-- **Servicios:** instalación, Wi-Fi, mantenimiento y configuración. Cada servicio abre una solicitud con su categoría ya seleccionada. El navegador muestra una vista previa editable, sin guardar ni enviar los datos.
+- **Hardware:** el catálogo permite buscar también por especificaciones, ordenar por precio y abrir una ficha técnica. El carrito guarda las cantidades en el navegador y muestra un resumen de la compra simulada.
+- **Servicios:** cada servicio abre un formulario con la categoría ya seleccionada y un ejemplo práctico del dato que conviene indicar. La solicitud se puede revisar y editar antes de terminar la demostración.
 - **Empresa y proyectos:** información sobre NetInfra y ejemplos ficticios para la presentación de 1.º de ASIR.
 
 ## Estructura e implementación
@@ -15,5 +15,7 @@ La web lleva a la navegación y a las páginas de la empresa el estilo de la exp
 - CSS con capas de cascada, propiedades lógicas, cuadrículas flexibles, unidades de contenedor y respeto por la preferencia de movimiento reducido.
 - Módulos de JavaScript sin dependencias para búsqueda, carrito y el formulario. El carrito solo conserva identificadores de producto y cantidades. Los datos escritos en el formulario existen en la página mientras se usa.
 - Los WebP del rediseño son ilustraciones generadas para el proyecto: la portada, el switch y el sensor proceden del material visual de la presentación. La escena de instalación se creó para la web.
+
+El desarrollo se realizó con asistencia de IA como parte de la actividad. Las fichas y los precios del catálogo son datos de ejemplo.
 
 El sitio funciona con un servidor estático. Los pasos para probar los dos recorridos se encuentran en el [README](README.md#11-página-web-del-proyecto-académico).

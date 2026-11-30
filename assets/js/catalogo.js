@@ -1,12 +1,52 @@
 const products = [
-  { id: 'switch-16', category: 'red', label: 'Red cableada', name: 'Switch gestionable 16 puertos', detail: 'Gigabit Ethernet y VLAN para organizar la red de una oficina.', cents: 14990, image: 'switch-cutout.svg' },
-  { id: 'router-gateway', category: 'red', label: 'Red cableada', name: 'Router Gigabit', detail: 'Router de oficina con puertos Gigabit, VPN y cortafuegos integrado.', cents: 9990, image: 'router-cutout.svg' },
-  { id: 'wifi-6', category: 'red', label: 'Wi‑Fi', name: 'Punto de acceso Wi‑Fi 6', detail: 'Equipo de techo para ampliar la cobertura en oficinas y aulas.', cents: 11990, image: 'wifi.svg' },
-  { id: 'rack-12u', category: 'infra', label: 'Infraestructura', name: 'Armario rack mural 12U', detail: 'Armario de 19 pulgadas para ordenar equipos y paneles de conexión.', cents: 21990, image: 'rack-cutout.svg' },
-  { id: 'sai-1000', category: 'infra', label: 'Alimentación', name: 'SAI 1000 VA', detail: 'Alimentación de respaldo para equipos de red ante cortes breves.', cents: 15990, image: 'ups.svg' },
-  { id: 'cable-cat6', category: 'infra', label: 'Cableado', name: 'Latiguillo Cat 6 · 3 m', detail: 'Cable Ethernet de cobre para conectar un equipo, una toma o un switch.', cents: 590, image: 'cables.svg' },
-  { id: 'nas-2', category: 'almacenamiento', label: 'Almacenamiento', name: 'NAS de dos bahías', detail: 'Almacenamiento en red para archivos compartidos y copias de seguridad.', cents: 28990, image: 'nas-cutout.svg' },
-  { id: 'rpi-kit', category: 'infra', label: 'Microordenadores', name: 'Kit Raspberry Pi', detail: 'Microordenador con caja y alimentación para proyectos y pruebas.', cents: 8990, image: 'rpi-cutout.svg' },
+  {
+    id: 'switch-16', category: 'red', label: 'Red cableada', name: 'Switch gestionable de 16 puertos',
+    detail: 'Para conectar los puestos de una oficina y separar el tráfico por VLAN.',
+    cents: 14990, image: 'switch-cutout.svg',
+    specs: [['Puertos', '16 × Gigabit Ethernet'], ['Gestión', 'VLAN 802.1Q'], ['Alimentación PoE', 'No disponible']],
+  },
+  {
+    id: 'router-gateway', category: 'red', label: 'Red cableada', name: 'Router Gigabit',
+    detail: 'Conecta la red de un comercio u oficina con su conexión a Internet.',
+    cents: 9990, image: 'router-cutout.svg',
+    specs: [['Conexiones', '1 WAN y 4 LAN Gigabit'], ['Funciones', 'VPN y cortafuegos'], ['Conexión al operador', 'Requiere módem u ONT compatible']],
+  },
+  {
+    id: 'wifi-6', category: 'red', label: 'Wi‑Fi', name: 'Punto de acceso Wi‑Fi 6',
+    detail: 'Se instala en techo y se conecta a la red por cable Ethernet.',
+    cents: 11990, image: 'wifi.svg',
+    specs: [['Bandas', '2,4 y 5 GHz'], ['Alimentación', 'PoE 802.3af'], ['Para montarlo', 'Switch PoE compatible o inyector']],
+  },
+  {
+    id: 'rack-12u', category: 'infra', label: 'Armarios y montaje', name: 'Armario rack mural 12U',
+    detail: 'Para montar en pared un switch, un panel de parcheo y otros equipos de red.',
+    cents: 21990, image: 'rack-cutout.svg',
+    specs: [['Formato', '19 pulgadas'], ['Capacidad', '12U'], ['Montaje', 'Mural. Comprueba el fondo útil del armario']],
+  },
+  {
+    id: 'sai-1000', category: 'infra', label: 'Alimentación', name: 'SAI 1000 VA',
+    detail: 'Mantiene el router y el switch encendidos durante interrupciones breves.',
+    cents: 15990, image: 'ups.svg',
+    specs: [['Potencia aparente', '1000 VA'], ['Tipo', 'Interactivo'], ['Autonomía', 'Depende de la carga conectada']],
+  },
+  {
+    id: 'cable-cat6', category: 'infra', label: 'Cableado', name: 'Latiguillo Cat 6 de 3 m',
+    detail: 'Para conectar un equipo a la toma de pared o un panel al switch.',
+    cents: 590, image: 'cables.svg',
+    specs: [['Categoría', 'Cat 6'], ['Longitud', '3 m'], ['Conectores', 'RJ45 en ambos extremos']],
+  },
+  {
+    id: 'nas-2', category: 'almacenamiento', label: 'Almacenamiento', name: 'NAS de dos bahías',
+    detail: 'Centraliza los archivos compartidos y sirve como destino para copias.',
+    cents: 28990, image: 'nas-cutout.svg',
+    specs: [['Bahías', '2 × SATA'], ['Conexión de red', 'Gigabit Ethernet'], ['Discos', 'Se compran por separado']],
+  },
+  {
+    id: 'rpi-kit', category: 'infra', label: 'Microordenadores', name: 'Kit Raspberry Pi',
+    detail: 'Microordenador para prácticas o para probar servicios de red en el taller.',
+    cents: 8990, image: 'rpi-cutout.svg',
+    specs: [['Incluye', 'Placa, caja y fuente'], ['Conexión de red', 'Ethernet y Wi‑Fi'], ['Almacenamiento', 'Tarjeta microSD aparte']],
+  },
 ];
 
 const catalog = document.querySelector('[data-catalog]');
@@ -14,6 +54,7 @@ const grid = document.querySelector('[data-products]');
 const results = document.querySelector('[data-results]');
 const noResults = document.querySelector('[data-empty]');
 const search = document.querySelector('#product-search');
+const sort = document.querySelector('#product-sort');
 const dialog = document.querySelector('[data-cart]');
 const cartTrigger = document.querySelector('[data-open-cart]');
 const cartCount = document.querySelector('[data-cart-count]');
@@ -30,6 +71,7 @@ const formatter = new Intl.NumberFormat('es-ES', { style: 'currency', currency: 
 const storageKey = 'netinfra-demo-cart-v1';
 const maxQuantity = 99;
 const prices = new Map(products.map(product => [product.id, product]));
+const feedbackTimers = new WeakMap();
 
 function parseCart(raw) {
   try {
@@ -76,11 +118,11 @@ function normalize(text) {
     .replace(/[‐‑–-]/g, ' ');
 }
 
-function productCard(product) {
+function productCard(product, expanded) {
   const card = el('article', 'product-card');
   const visual = el('div', 'product-visual');
   const image = el('img');
-  image.src = new URL('../../assets/img/' + product.image, import.meta.url);
+  image.src = new URL('../img/' + product.image, import.meta.url);
   image.alt = '';
   image.loading = 'lazy';
   image.decoding = 'async';
@@ -89,13 +131,23 @@ function productCard(product) {
   visual.append(image);
 
   const info = el('div', 'product-info');
+  const details = el('details', 'product-details');
+  details.dataset.specs = product.id;
+  details.open = expanded.has(product.id);
+  const specList = el('dl');
+  for (const [term, value] of product.specs) {
+    const row = el('div');
+    row.append(el('dt', '', term), el('dd', '', value));
+    specList.append(row);
+  }
+  details.append(el('summary', '', 'Ficha técnica'), specList);
   const actions = el('div', 'product-actions');
   const add = el('button', 'button button-dark', 'Añadir');
   add.type = 'button';
   add.dataset.add = product.id;
   add.setAttribute('aria-label', 'Añadir al carrito: ' + product.name);
   actions.append(el('strong', '', price(product.cents)), add);
-  info.append(el('p', 'eyebrow', product.label), el('h3', '', product.name), el('p', '', product.detail), actions);
+  info.append(el('p', 'eyebrow', product.label), el('h3', '', product.name), el('p', '', product.detail), details, actions);
   card.append(visual, info);
   return card;
 }
@@ -105,11 +157,14 @@ function renderProducts() {
   const terms = normalize(search.value.trim()).split(/\s+/).filter(Boolean);
   const found = products.filter(product => {
     if (category !== 'all' && category !== product.category) return false;
-    const searchable = normalize([product.label, product.name, product.detail].join(' '));
+    const searchable = normalize([product.label, product.name, product.detail, ...product.specs.flat()].join(' '));
     return terms.every(word => searchable.includes(word));
   });
+  if (sort.value === 'price-asc') found.sort((a, b) => a.cents - b.cents);
+  if (sort.value === 'price-desc') found.sort((a, b) => b.cents - a.cents);
+  const expanded = new Set([...grid.querySelectorAll('details[open]')].map(details => details.dataset.specs));
   results.textContent = found.length === 1 ? '1 equipo' : found.length + ' equipos';
-  grid.replaceChildren(...found.map(productCard));
+  grid.replaceChildren(...found.map(product => productCard(product, expanded)));
   noResults.hidden = found.length !== 0;
 }
 
@@ -157,6 +212,7 @@ catalog.addEventListener('change', (event) => {
   if (event.target.matches('input[type="radio"]')) renderProducts();
 });
 search.addEventListener('input', renderProducts);
+sort.addEventListener('change', renderProducts);
 catalog.querySelector('[data-clear]').addEventListener('click', () => {
   search.value = '';
   catalog.querySelector('input[value="all"]').checked = true;
@@ -173,9 +229,9 @@ grid.addEventListener('click', (event) => {
     return;
   }
   status.textContent = product.name + ' añadido al carrito.';
-  button.textContent = 'Añadido ✓';
-  clearTimeout(button.animationTimer);
-  button.animationTimer = setTimeout(() => { button.textContent = 'Añadir'; }, 1100);
+  button.textContent = 'Añadido';
+  clearTimeout(feedbackTimers.get(button));
+  feedbackTimers.set(button, setTimeout(() => { button.textContent = 'Añadir'; }, 1100));
 });
 
 cartTrigger.addEventListener('click', () => {
