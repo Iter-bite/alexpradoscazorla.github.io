@@ -158,7 +158,8 @@ function renderProducts() {
   const found = products.filter(product => {
     if (category !== 'all' && category !== product.category) return false;
     const searchable = normalize([product.label, product.name, product.detail, ...product.specs.flat()].join(' '));
-    return terms.every(word => searchable.includes(word));
+    const compact = searchable.replace(/\s+/g, '');
+    return terms.every(word => searchable.includes(word) || compact.includes(word));
   });
   if (sort.value === 'price-asc') found.sort((a, b) => a.cents - b.cents);
   if (sort.value === 'price-desc') found.sort((a, b) => b.cents - a.cents);
@@ -208,6 +209,13 @@ function changeQuantity(id, delta) {
   return true;
 }
 
+function focusCartControl(item, delta) {
+  const matching = itemsList.querySelector('[data-item="' + item + '"][data-delta="' + delta + '"]:not(:disabled)');
+  const next = matching ?? itemsList.querySelector('button:not(:disabled)')
+    ?? dialog.querySelector('.icon-button');
+  next.focus({ preventScroll: next === matching });
+}
+
 catalog.addEventListener('change', (event) => {
   if (event.target.matches('input[type="radio"]')) renderProducts();
 });
@@ -228,7 +236,7 @@ grid.addEventListener('click', (event) => {
     status.textContent = 'Has alcanzado el máximo de unidades de ' + product.name + '.';
     return;
   }
-  status.textContent = product.name + ' añadido al carrito.';
+  status.textContent = product.name + ' añadido al carrito. Unidades: ' + cart.get(product.id) + '.';
   button.textContent = 'Añadido';
   clearTimeout(feedbackTimers.get(button));
   feedbackTimers.set(button, setTimeout(() => { button.textContent = 'Añadir'; }, 1100));
@@ -240,15 +248,16 @@ cartTrigger.addEventListener('click', () => {
   dialog.showModal();
 });
 
+dialog.addEventListener('close', () => {
+  cartTrigger.focus({ preventScroll: true });
+});
+
 itemsList.addEventListener('click', (event) => {
   const button = event.target.closest('[data-item]');
   if (!button) return;
   const { item, delta } = button.dataset;
   if (!changeQuantity(item, Number(delta))) return;
-  const next = itemsList.querySelector('[data-item="' + item + '"][data-delta="' + delta + '"]:not(:disabled)')
-    ?? itemsList.querySelector('button:not(:disabled)')
-    ?? dialog.querySelector('.icon-button');
-  next.focus();
+  focusCartControl(item, delta);
 });
 
 checkout.addEventListener('click', () => {
@@ -269,8 +278,12 @@ checkout.addEventListener('click', () => {
 
 window.addEventListener('storage', (event) => {
   if (event.key === storageKey || event.key === null) {
+    const focused = dialog.open && itemsList.contains(document.activeElement)
+      ? document.activeElement.dataset
+      : null;
     cart = loadCart();
     renderCart();
+    if (focused?.item) focusCartControl(focused.item, focused.delta);
   }
 });
 

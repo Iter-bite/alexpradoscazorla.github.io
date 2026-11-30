@@ -132,8 +132,9 @@
   .flow p { color: var(--muted); }
   .page-intro { padding-block: clamp(3.65rem, 8vw, 7rem); }
   .page-intro .lead, .service-hero .lead { margin-block-start: 1.35rem; }
-  .page-catalogo .page-intro { padding-block: clamp(2.65rem, 5.2vw, 4.2rem); }
+  .page-catalogo .page-intro, .page-contacto .page-intro { padding-block: clamp(2.65rem, 5.2vw, 4.2rem); }
   .page-catalogo .page-intro h1 { font-size: clamp(3rem, 6.65vw, 6rem); }
+  .page-contacto .page-intro h1 { font-size: clamp(2.85rem, 6.3vw, 5.8rem); }
   .catalog { padding-block-start: clamp(2.65rem, 5vw, 4.2rem); }
   .service-hero { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); align-items: center; gap: clamp(1rem, 6vw, 5rem); padding-block: clamp(3.4rem, 7.2vw, 6.2rem); }
   .service-hero h1 { font-size: clamp(3.1rem, 5.85vw, 5.9rem); }
@@ -150,9 +151,9 @@
   .faq summary { color: var(--fg); padding: .5rem 0; font-weight: 700; cursor: pointer; }
   .faq p { padding: .4rem 0 .5rem; color: var(--muted); max-inline-size: 65ch; }
   .about-grid { align-items: center; }
-  .about-grid p:not(.eyebrow), .contact-grid aside p:not(.eyebrow) { margin-block-start: 1rem; color: var(--ink-muted); }
+  .about-grid p:not(.eyebrow), .quote-intro p:not(.eyebrow) { margin-block-start: 1rem; color: var(--ink-muted); }
   .about-grid img { inline-size: 100%; max-block-size: 22rem; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); }
-  .contact-grid aside h2 { font-size: clamp(2rem, 4vw, 3.5rem); }
+  .quote-intro h2 { font-size: clamp(2rem, 4vw, 3.5rem); }
   .quote-form, .quote-result { padding: clamp(1.2rem, 4vw, 2.4rem); border: 1px solid var(--paper-line); border-radius: var(--radius); background: #fafcf9; }
   .field { display: grid; gap: .4rem; margin-block-end: 1.2rem; }
   .field label { font-weight: 700; }
@@ -165,6 +166,7 @@
   .quote-result h3 { margin-block-end: .8rem; }
   .quote-result .fine { margin-block: 1.25rem 1rem; }
   .catalog-head { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; align-items: end; margin-block-end: 2rem; }
+  .catalog-head h2 { font-size: clamp(1.9rem, 4vw, 3.35rem); }
   .catalog-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; justify-content: space-between; border-block: 1px solid var(--paper-line); padding-block: 1rem; }
   .catalog-tools { display: flex; flex-wrap: wrap; gap: .65rem; min-inline-size: 0; }
   .chip-group { display: flex; gap: .5rem; flex-wrap: wrap; padding: 0; border: 0; min-inline-size: 0; }
@@ -223,6 +225,9 @@
 }
 
 @layer responsive {
+  @media (width > 60rem) {
+    .page-proyectos .service-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
   @media (width <= 58rem) {
     .nav-wide, .header-quote { display: none; }
     .menu-button { display: grid; place-items: center; }
