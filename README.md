@@ -201,30 +201,16 @@ Se mediría una situación inicial y se compararían los resultados tras la impl
 
 ## 11. Página web del proyecto académico
 
-Como parte de la asignatura se desarrolla una **web demostrativa de NetInfra Solutions**, con una estética tecnológica e inmersiva. Está pensada para publicarse como sitio estático mediante GitHub Pages.
+La web de **NetInfra Solutions** traslada el estilo de la presentación al sitio público. La portada separa la compra directa de hardware y la solicitud de presupuesto para servicios a medida.
 
-**Tecnologías de la web:** HTML semántico, CSS moderno y JavaScript sin dependencias pesadas. Se priorizan las capacidades nativas del navegador para interacciones, accesibilidad y diseño adaptable; JavaScript se reserva para comportamientos que realmente lo necesitan.
-
-Páginas previstas en el proyecto:
-
-- `index.html`: presentación y propuesta de valor.
-- `catalogo.html`: productos y categorías.
-- `servicios.html`: instalación, configuración y soporte.
-- `proyectos.html`: ejemplos de trabajos o casos ficticios.
-- `nosotros.html`: identidad y equipo de la empresa.
-- `contacto.html`: vías de contacto y solicitud de información.
-
-### Qué demuestra la web y qué quedaría pendiente
-
-| Alcance de la entrega | Estado |
+| Recorrido | Qué se puede probar |
 | --- | --- |
-| Diseño responsive, navegación, contenido corporativo y catálogo visual | **Prototipo web**. |
-| Interacciones de interfaz, como filtros, si están implementadas en el código | **Demostración en el navegador**; no implican una base de datos real. |
-| Cobros TPV, sincronización real de stock, CRM, ERP y tickets | **Propuesta de digitalización**; requiere backend, servicios e integración. |
-| Envío real de correos, acceso protegido por QR y generación de informes PDF | **Propuesta**; requiere infraestructura y tratamiento seguro de datos. |
-| Sensores físicos e IA para redactar informes | **Fase futura o piloto**, no servicio desplegado. |
+| **Hardware** | Buscar, ordenar por precio y consultar las fichas de los equipos. El carrito conserva las cantidades en el navegador y permite simular una compra. |
+| **Servicios** | Elegir instalación, Wi-Fi, mantenimiento o configuración. El formulario orienta sobre qué datos aportar y muestra una solicitud que se puede revisar y editar. No envía ni guarda información. |
 
-> **Importante:** una web estática puede presentar formularios, pero no debe afirmar que ha enviado correos, cobrado pedidos o guardado datos si no existe un servicio que lo haga. Los productos, proyectos, cifras y datos de contacto mostrados en esta práctica son ficticios o ilustrativos.
+Los productos, precios y casos son ilustrativos. Un cobro real, la disponibilidad de stock, las solicitudes de presupuesto, el ERP y el CRM requieren servicios adicionales. El acceso documental por QR, los sensores y los informes asistidos por IA forman parte del plan de digitalización.
+
+La web usa HTML semántico, CSS moderno y módulos de JavaScript sin dependencias. Conserva las páginas de inicio, catálogo, servicios, proyectos, empresa y presupuesto. Consulta [DISENO.md](DISENO.md) para ver las decisiones de diseño y accesibilidad.
 
 ### Visualización con GitHub Pages
 
