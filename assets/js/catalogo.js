@@ -72,6 +72,7 @@ const storageKey = 'netinfra-demo-cart-v1';
 const maxQuantity = 99;
 const prices = new Map(products.map(product => [product.id, product]));
 const feedbackTimers = new WeakMap();
+const assetVersion = new URL(import.meta.url).searchParams.get('v');
 
 function parseCart(raw) {
   try {
@@ -122,7 +123,9 @@ function productCard(product, expanded) {
   const card = el('article', 'product-card');
   const visual = el('div', 'product-visual');
   const image = el('img');
-  image.src = new URL('../img/' + product.image, import.meta.url);
+  const imageUrl = new URL('../img/' + product.image, import.meta.url);
+  if (assetVersion) imageUrl.searchParams.set('v', assetVersion);
+  image.src = imageUrl.href;
   image.alt = '';
   image.loading = 'lazy';
   image.decoding = 'async';

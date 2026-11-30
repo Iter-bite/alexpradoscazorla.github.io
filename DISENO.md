@@ -19,3 +19,5 @@ La web lleva a la navegación y a las páginas de la empresa el estilo de la exp
 El desarrollo se realizó con asistencia de IA como parte de la actividad. Las fichas y los precios del catálogo son datos de ejemplo.
 
 El sitio funciona con un servidor estático. Los pasos para probar los dos recorridos se encuentran en el [README](README.md#11-página-web-del-proyecto-académico).
+
+Las páginas comparten el mismo valor de `?v=` en los enlaces a CSS y JavaScript. Cambia ese valor en las seis páginas al publicar una versión que modifique los estilos, los módulos o las imágenes del catálogo. El módulo del catálogo usa la misma versión para sus ilustraciones. Así, una página actualizada no depende de los recursos que el navegador guardó en una visita anterior.
